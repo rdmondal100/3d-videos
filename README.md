@@ -2,7 +2,7 @@
 
 Animated 9:16 Shorts made in code with [animation-engine](https://github.com/nocodehack/animation-engine) (Apache 2.0).
 
-- `stories/buried-tomatoes/`: "The Man Who Buried His Tomatoes". `scene.py` is the animation, `desert.glsl` the desert look and `words.json` the narration timing. So far it holds the test shot, narration 43.9 to 54.3 s.
+- `stories/buried-tomatoes/`: "The Man Who Buried His Tomatoes". `scene.py` is the animation, `desert.glsl` the desert look and `words.json` the narration timing. The film runs 89.6 s in 35 shots, and scene time is narration time.
 - `render.py`: renders a story in parallel on a machine without a GPU.
 
 Put the narration at `stories/buried-tomatoes/voice.mp3` (not stored here), then:
