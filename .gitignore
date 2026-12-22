@@ -1,0 +1,5 @@
+out/
+.cache/
+__pycache__/
+# Narration stays local: this repository is public.
+voice.mp3
