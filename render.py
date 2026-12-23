@@ -21,6 +21,11 @@ def load(folder):
     return runpy.run_path(str(folder / "scene.py"))["scene"], words
 
 
+def story_key(folder):
+    inputs = [folder / "scene.py", folder / "words.json", *sorted(folder.glob("*.glsl"))]
+    return hashlib.sha256(b"".join(x.read_bytes() for x in inputs)).hexdigest()[:12]
+
+
 def encode(size, dest):
     w, h = size, size * 16 // 9
     return ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pixel_format", "bgr24", "-s", f"{w}x{h}", "-r", "30", "-i", "-",
@@ -66,8 +71,7 @@ def main():
     out = a.folder / "out"
     out.mkdir(exist_ok=True)
     # Finished pieces are kept, so a stopped render carries on. Editing the story starts afresh.
-    inputs = [a.folder / "scene.py", a.folder / "words.json", *sorted(a.folder.glob("*.glsl"))]
-    key = hashlib.sha256(b"".join(x.read_bytes() for x in inputs)).hexdigest()[:12]
+    key = story_key(a.folder)
     keep = (out / f"pieces-{a.quality}-{a.chunk}-{key}").resolve()
     keep.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -92,6 +96,7 @@ def main():
         dest = out / f"{a.quality}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(tmp / "mix.wav"),
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(dest)], check=True)
+        dest.with_suffix(".key").write_text(key)  # which story version this video shows
         print(dest)
 
 

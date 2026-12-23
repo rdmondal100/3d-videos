@@ -1,0 +1,83 @@
+{
+  "story": "The man who buried his tomatoes",
+  "channel": "Silly But Genius",
+  "cover": { "time": 60.6, "text": "MUD vs STEEL", "y": 0.72 },
+  "voice_note": "If an app asks about AI, the narrator is an AI voice (casper) and the pictures are clearly a cartoon. The music and sounds are made by the animation engine, not taken from a song.",
+  "research": {
+    "checked": "23 December 2026",
+    "read_first": "clay pot fridges are a known subject, but I found no video that tells it as a contest between a pot of mud and a steel box. The other videos explain the pot or show how to build one. I searched through a web search tool, which does not show view counts, so I cannot say how big or how crowded this topic is. Type \"zeer pot\" into YouTube and look at the newest Shorts before you post. I did not watch these videos, and I did not check Facebook, Instagram or TikTok.",
+    "columns": ["Video found", "What its title does"],
+    "videos": [
+      ["How a Mud Pot Becomes a Refrigerator (Short)", "Explains the pot"],
+      ["How to make a fridge with no electricity (Short)", "Shows how to build one"],
+      ["Did you know people in ancient times had a natural refrigerator without electricity? (animated Short)", "States the fact"],
+      ["Why Egyptians Buried Clay Pots Inside Each Other (Short)", "A question about history"],
+      ["This African \"Refrigerator\" Uses Zero Electricity, Just Clay & Sand", "States the fact"],
+      ["Can Two Clay Pots Keep Vegetables FRESH Without Electricity?", "Asks if it works"]
+    ],
+    "angle": "The others explain the pot. Ours is a contest: a sleepy man with a pot of mud against a proud man with a steel box, three locks and a giant sign. Sell Ren and his box, not the science.",
+    "first_two_seconds": "Strong: the voice starts at once and Dew slams tomatoes into wet sand. Weak spot: Ren only appears after about 25 seconds, so the cover and the text must promise him.",
+    "searches": "zeer pot, how does a zeer pot work, clay pot fridge, clay pot refrigerator, pot in pot refrigerator, fridge without electricity. These come from the titles I found, not from YouTube's own suggestions, which I could not open."
+  },
+  "youtube": {
+    "title": "He Buried His Tomatoes. His Rival Built a Steel Box.",
+    "backup_titles": [
+      "A Pot of Mud vs a Steel Box in the Desert",
+      "How Does a Zeer Pot Work? (Animated Story)"
+    ],
+    "description": "How does a zeer pot work? In the hottest village on Earth, Dew buries his tomatoes in a pot of wet sand and takes a nap. Ren laughs and builds a shiny steel box with three locks, a gold handle and a giant sign. The whole village trusts the box. Then the sun gets serious.\n\nTrue: a zeer pot, or pot-in-pot cooler, is real. One clay pot sits inside another with wet sand between them. Water seeps through the clay and dries, and that carries heat away. It works best in hot, dry places. In the 1990s a Nigerian teacher, Mohammed Bah Abba, made it popular in northern Nigeria.\nMade up: Dew, Ren, Pip, Grandma's secret cheese, the village and the wave of tomato soup.\nMade simpler: a real zeer pot should stand in the shade, and its sand needs new water often. It is for fruit and vegetables only. Do not keep meat, dairy or medicine in one.\n\nSource: MIT D-Lab, Clay Pot Coolers\nhttps://d-lab.mit.edu/research/evaporative-cooling-vegetable-preservation/clay-pot-coolers\n\nSilly But Genius: ideas that look ridiculous until they work. New stories every week.\n\n#science #desert #animation",
+    "tags": "zeer pot, how does a zeer pot work, zeer pot fridge, clay pot fridge, clay pot refrigerator, clay pot cooler, pot in pot refrigerator, fridge without electricity, no electricity fridge, evaporative cooling, how does evaporation cool, keep food fresh without a fridge, tomatoes, desert, science for everyone, animated story, 3d animation, silly but genius",
+    "category": "Education",
+    "playlist": "Silly ideas that worked",
+    "video_language": "English",
+    "pinned_comment": "Be honest: a pot of mud or a steel box with three locks, where would you have put your tomatoes? 🍅"
+  },
+  "facebook": {
+    "text": "Dew puts his tomatoes in a pot of wet sand, covers it with a damp cloth and takes a nap.\n\nThe whole village thinks the sun has cooked his brain.\n\nRen has a better idea: a shiny steel box, three locks, a gold handle and a giant sign. Everybody gives him their food. Even Grandma's secret cheese.\n\nThen the sun gets serious.\n\nWho would you have trusted with your lunch: the man with the mud, or the man with the box?\n\n#science #desert #storytime",
+    "first_comment": "The pot is real. It is called a zeer pot, and MIT D-Lab explains how it works here: https://d-lab.mit.edu/research/evaporative-cooling-vegetable-preservation/clay-pot-coolers"
+  },
+  "instagram": {
+    "caption": "How do you keep food cool without electricity? Ask the man with the mud 🍅\n\nDew has a clay pot and wet sand. Ren has a steel box, three locks and a giant sign. Then the sun gets serious.\n\nIt is a real thing called a zeer pot. Water dries through the clay and carries the heat away. It is for fruit and vegetables, not for meat or cheese. Sorry, Grandma.\n\nSend this to the friend who always buys the shiny one.\n\n#science #desert #lifehacks #3danimation #funfacts",
+    "alt_text": "Cartoon man covered in tomato soup, with a big yellow cheese on his head, looks shocked beside a calm man in a straw hat who is eating a tomato from a clay pot in a desert village."
+  },
+  "tiktok": {
+    "caption": "He buried his tomatoes in mud and the man with the steel box laughed 😭 How does a zeer pot work? Wait for the cheese. #science #desert #storytime #animation #learnontiktok"
+  },
+  "optional": {
+    "threads_and_x": "He buried his tomatoes in wet sand and took a nap. His rival built a steel box with three locks and a giant sign. Then the sun got serious.",
+    "pinterest_title": "How a zeer pot keeps food fresh (animated story)",
+    "pinterest_description": "How does a zeer pot work? A funny animated story about a pot of wet sand, a proud man with a steel box, and a very hot day. Based on the real clay pot cooler that needs no electricity.",
+    "snapchat_spotlight": "He Buried His Tomatoes. His Rival Built a Steel Box."
+  },
+  "first_hour": [
+    "Post the pinned comment and pin it.",
+    "Reply to every comment, and end with a question so the thread goes on.",
+    "People may have seen a pot like this at home or in their village. Ask them which country and what they call it, and pin the best answer."
+  ],
+  "replies_if_challenged": [
+    {
+      "comment": "\"This does not work where I live\"",
+      "answer_from_these_facts": "that can be true. It needs dry air. In a study in Mali, the pots cooled by up to 6.9 °C on average when humidity was under 40 percent, and only 1.8 °C when it was above 70 percent."
+    },
+    {
+      "comment": "\"So it is as good as a fridge?\"",
+      "answer_from_these_facts": "no. It cools by a few degrees and keeps vegetables moist, so they last longer. It does not get as cold as a fridge. Never write that it replaces one."
+    },
+    {
+      "comment": "\"Can I keep meat or milk in it?\"",
+      "answer_from_these_facts": "no. MIT D-Lab says to use it only for fruit and vegetables, not for meat, dairy or medicine."
+    },
+    {
+      "comment": "\"How long do tomatoes really last?\"",
+      "answer_from_these_facts": "it depends on the test. An MIT D-Lab lab test found about 9 days in clay pot coolers and 6 days outside. You will also see 20 or 21 days online, from other trials. Do not promise a number."
+    },
+    {
+      "comment": "\"Why would a steel box explode?\"",
+      "answer_from_these_facts": "it would not. The wave of soup is a joke. The real part is that a closed box in the sun gets hot, because nothing carries the heat away."
+    },
+    {
+      "comment": "\"Did Mohammed Bah Abba invent it?\"",
+      "answer_from_these_facts": "he developed his version in Nigeria in the 1990s and made it popular. Cooling water in clay pots is much older, so do not write that he invented the idea."
+    }
+  ]
+}
