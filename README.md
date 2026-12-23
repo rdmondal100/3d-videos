@@ -11,4 +11,4 @@ Put the narration at `stories/buried-tomatoes/voice.mp3` (not stored here), then
 LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 xvfb-run -a python render.py stories/buried-tomatoes --engine path/to/animation-engine
 ```
 
-The video lands in `stories/buried-tomatoes/out/draft.mp4`. Use `--quality preview` for 1080x1920.
+The video lands in `stories/buried-tomatoes/out/draft.mp4`. Use `--quality preview` for 1080x1920, which lands in `out/preview.mp4`. If a render is stopped, run the same command again and it carries on.

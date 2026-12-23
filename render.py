@@ -4,7 +4,9 @@ xvfb-run -a python render.py stories/buried-tomatoes --engine ../nocodehack/anim
 """
 
 import argparse
+import hashlib
 import json
+import os
 import runpy
 import subprocess
 import sys
@@ -52,7 +54,10 @@ def main():
     sys.path.insert(0, str(a.engine.resolve()))
     size = SIZES[a.quality]
     if a.piece:
-        return work(a.folder, size, *a.range, a.piece)
+        part = a.piece.with_name(f"part-{os.getpid()}-{a.piece.name}")
+        work(a.folder, size, *a.range, part)
+        part.replace(a.piece)
+        return
 
     from engine.audio import mix
 
@@ -60,11 +65,17 @@ def main():
     frames = scene.frames()
     out = a.folder / "out"
     out.mkdir(exist_ok=True)
+    # Finished pieces are kept, so a stopped render carries on. Editing the story starts afresh.
+    inputs = [a.folder / "scene.py", a.folder / "words.json", *sorted(a.folder.glob("*.glsl"))]
+    key = hashlib.sha256(b"".join(x.read_bytes() for x in inputs)).hexdigest()[:12]
+    keep = (out / f"pieces-{a.quality}-{a.chunk}-{key}").resolve()
+    keep.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         todo = [(i, min(i + a.chunk, len(frames))) for i in range(0, len(frames), a.chunk)]
-        pieces = [tmp / f"{first:05}.mp4" for first, _ in todo]
-        waiting, live = list(zip(todo, pieces)), []
+        pieces = [keep / f"{first:05}.mp4" for first, _ in todo]
+        waiting, live = [x for x in zip(todo, pieces) if not x[1].exists()], []
+        print(f"{len(pieces) - len(waiting)}/{len(pieces)} pieces already done", flush=True)
         while waiting or live:
             while waiting and len(live) < a.jobs:
                 (first, last), dest = waiting.pop(0)
