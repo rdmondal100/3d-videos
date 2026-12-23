@@ -1,6 +1,6 @@
-"""Turn an approved video into its Drive folder: video, cover, subtitles, SEO pack and post entry.
+"""Turn an approved video into its Drive folder: video, cover, subtitles and SEO pack.
 
-xvfb-run -a python finish.py stories/buried-tomatoes --engine path/to/animation-engine --approved
+xvfb-run -a python finish.py stories/buried-tomatoes --engine path/to/animation-engine --number 14 --approved
 """
 
 import argparse
@@ -16,6 +16,12 @@ from render import SIZES, load, story_key
 
 CONNECTOR_LIMIT = 7_000_000  # bytes, about what the Google Drive connector accepts
 
+# Each channel has its own playlist and closing line. Only Silly But Genius keeps a posts.json.
+CHANNELS = {
+    "Wonder in 60": dict(playlist="Crazy ideas that worked", closing="Animated true ideas, about a minute each. Subscribe for the next one.", post_entry=False),
+    "Silly But Genius": dict(playlist="Silly ideas that worked", closing="Silly But Genius: ideas that look ridiculous until they work. New stories every week.", post_entry=True),
+}
+
 
 def problems(seo, seconds):
     """Everything that breaks a platform limit or one of the channel's own rules."""
@@ -25,6 +31,13 @@ def problems(seo, seconds):
         if not ok:
             out.append(text)
 
+    channel = CHANNELS.get(seo["channel"])
+    if not channel:
+        return [f"unknown channel '{seo['channel']}', use one of: {', '.join(CHANNELS)}"]
+    need(yt["playlist"] == channel["playlist"], f"the playlist for {seo['channel']} is \"{channel['playlist']}\"")
+    need(channel["closing"] in yt["description"], f"the YouTube description needs the {seo['channel']} closing line: {channel['closing']}")
+    for other in CHANNELS.keys() - {seo["channel"]}:
+        need(other.lower() not in json.dumps(seo).lower(), f"the text names the other channel, {other}")
     for t in [yt["title"], *yt["backup_titles"]]:
         need(len(t) < 70, f"title is {len(t)} characters, keep it under 70: {t}")
     need(len(yt["backup_titles"]) == 2, "give exactly two backup titles")
@@ -134,6 +147,13 @@ def pack(seo, seconds, name):
     ])
 
 
+def write_post(files, seo, number, drive):
+    """The entry this video needs in the channel's posts.json."""
+    post = {"post_number": number, "story": seo["story"], "planned_time": None, "files": {k: f"{drive}/{f.name}" for k, f in files.items() if k != "post"}}
+    post |= {k: seo[k] for k in ("youtube", "facebook", "instagram", "tiktok", "optional", "replies_if_challenged")}
+    files["post"].write_text(json.dumps(post, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
@@ -167,13 +187,14 @@ def main():
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
     files = {k: dest / f"{slug}{end}" for k, end in dict(video="_1080x1920.mp4", cover="_cover_1080x1920.jpg", subtitles="_captions_en.srt", seo_pack="_seo-pack.md", post="_post.json").items()}
+    if not CHANNELS[seo["channel"]]["post_entry"]:
+        del files["post"]
     shutil.copyfile(video, files["video"])
     cover(a.folder, seo["cover"], files["cover"])
     files["subtitles"].write_text(subtitles(words), encoding="utf-8")
     files["seo_pack"].write_text(pack(seo, seconds, slug), encoding="utf-8")
-    post = {"post_number": a.number, "story": seo["story"], "planned_time": None, "files": {k: f"{drive}/{f.name}" for k, f in files.items() if k != "post"}}
-    post |= {k: seo[k] for k in ("youtube", "facebook", "instagram", "tiktok", "optional", "replies_if_challenged")}
-    files["post"].write_text(json.dumps(post, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if "post" in files:
+        write_post(files, seo, a.number, drive)
 
     print(f"Drive folder: {seo['channel']}/{drive}")
     mime = dict(video="video/mp4", cover="image/jpeg", subtitles="text/srt", seo_pack="text/markdown", post="application/json")

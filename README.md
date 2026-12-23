@@ -15,10 +15,10 @@ The video lands in `stories/buried-tomatoes/out/draft.mp4`. Use `--quality previ
 
 ## The last step: SEO pack and Drive
 
-After the owner approves the HD video, `finish.py` checks it and makes the channel folder: video, cover, English subtitles, SEO pack and post entry. The words come from the story's `seo.json`.
+After the owner approves the HD video, `finish.py` checks it and makes the channel folder: video, cover, English subtitles and SEO pack. The words come from the story's `seo.json`.
 
 ```sh
-LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a python finish.py stories/buried-tomatoes --engine path/to/animation-engine --number 6 --approved
+LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a python finish.py stories/buried-tomatoes --engine path/to/animation-engine --number 14 --approved
 ```
 
 Claude follows `.claude/skills/finish-video/SKILL.md` to do the research, write `seo.json`, run this and upload the folder to Google Drive.

@@ -12,7 +12,7 @@ Talk to the owner in short plain sentences.
 - After any change to the story, render HD again and get a new approval. `finish.py` refuses a video from an older story version.
 
 ## 2. Look at Drive first
-- In Google Drive, find the channel folder by its name. The default is `Silly But Genius`. `Wonder in 60` is the owner's other channel. Ask if the story could belong to either.
+- In Google Drive, find the channel folder by its name. Videos made here go to `Wonder in 60`. The owner said so, so do not choose by the story. Use the other channel, `Silly But Genius`, only if the owner asks for it.
 - Read `START_HERE_seo-guide.md` and the newest `_seo-pack.md` there. If they changed, follow the newer style.
 - List the numbered folders. Use the next free number. If this story already has a folder, use that one and never upload a file twice.
 - Check who can open the channel folder, and tell the owner if it has a public link.
@@ -27,6 +27,7 @@ Copy the shape of `stories/buried-tomatoes/seo.json` and write new text for ever
 - Titles: under 70 characters, clear without the video, and they do not give away the ending.
 - YouTube: search phrase in the first line, 3 hashtags, tags up to 500 characters, and the parts `True:`, `Made up:`, `Made simpler:` and the source link.
 - Instagram and TikTok: 5 hashtags. Facebook: a small story and a question, with the source in the first comment.
+- Set `channel`. Each channel has its own playlist and closing line, listed in `CHANNELS` in `finish.py`.
 - Each platform gets its own text. No long dashes, simple English.
 - Cover: a moment with both characters and a strong face, and at most five words.
 - Answers for people who doubt the facts, using only facts you checked.
@@ -48,6 +49,7 @@ If it stops, fix what it lists. Then look at the cover, and read the subtitles a
 
 ## 7. Tell the owner
 - Give the folder link, the title to use, and what is still open, such as the video.
-- `posts.json`, `posting_log.csv` and the guide usually cannot be changed from here. The new entry is in the folder as `_post.json`. Say that it still has to be added to `posts.json`.
+- The guide in the channel folder usually cannot be changed from here. Give the owner the one line to add to its table.
+- Only for `Silly But Genius`: the folder also gets a `_post.json`. Say that it still has to be added to `posts.json`.
 - Posting is a separate job. Never post without a clear "go".
 - Commit `seo.json`. Never commit the video or the voice.
