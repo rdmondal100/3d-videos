@@ -18,7 +18,10 @@ SIZES = {"draft": 540, "preview": 1080, "final": 2160}
 
 def load(folder):
     words = json.loads((folder / "words.json").read_text(encoding="utf-8"))
-    return runpy.run_path(str(folder / "scene.py"))["scene"], words
+    story = runpy.run_path(str(folder / "scene.py"))
+    scene = story["scene"]
+    scene.overlay = story.get("overlay")  # optional overlay(frame, seconds) for big words on screen
+    return scene, words
 
 
 def story_key(folder):
@@ -40,7 +43,10 @@ def work(folder, size, first, last, dest):
     r = Renderer(scene, size, words)
     with subprocess.Popen(encode(size, dest), stdin=subprocess.PIPE) as pipe:
         for f in range(first, last):
-            pipe.stdin.write(r.draw(f).tobytes())
+            frame = r.draw(f)
+            if scene.overlay:
+                scene.overlay(frame, f / scene.fps)
+            pipe.stdin.write(frame.tobytes())
         pipe.stdin.close()
         if pipe.wait():
             raise RuntimeError("encode failed")
